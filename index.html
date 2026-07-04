@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUVACORD AI Core - Dashboard</title>
+  <!-- Google Fonts: Inter and Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="background-glows">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+
+  <main class="container">
+    <header class="app-header">
+      <div class="header-main">
+        <h1>LUVACORD <span class="accent-text">AI Core</span></h1>
+        <p class="tagline">Audio separation, chord recognition, and score transcription sandbox.</p>
+      </div>
+      <div class="api-status-badge" id="api-status-badge">
+        <span class="status-indicator"></span>
+        <span class="status-text">Checking Core Connection...</span>
+      </div>
+    </header>
+
+    <section class="card upload-card" id="upload-section">
+      <div class="drop-zone" id="drop-zone">
+        <div class="drop-zone-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <h2 class="drop-zone-title">Upload your audio track</h2>
+        <p class="drop-zone-desc">Drag & drop your file here or click to browse</p>
+        <p class="drop-zone-limit">Supports MP3 or WAV (Max 50MB)</p>
+        <input type="file" id="file-input" accept=".mp3,.wav,audio/mpeg,audio/wav" style="display: none;">
+      </div>
+    </section>
+
+    <section class="card progress-card hidden" id="progress-section">
+      <div class="progress-header">
+        <div class="spinner"></div>
+        <div>
+          <h2>Processing Audio...</h2>
+          <p class="progress-subtext">Executing server-side neural pipeline. Do not close this tab.</p>
+        </div>
+      </div>
+      <div class="pipeline-steps">
+        <div class="step pending" id="step-ingest">
+          <span class="step-bullet">1</span>
+          <span class="step-name">Ingesting track & creating secure workspace</span>
+        </div>
+        <div class="step pending" id="step-isolate">
+          <span class="step-bullet">2</span>
+          <span class="step-name">Neural source isolation (vocals & accompaniment)</span>
+        </div>
+        <div class="step pending" id="step-transcribe">
+          <span class="step-bullet">3</span>
+          <span class="step-name">Chord transcription & MIDI score generation</span>
+        </div>
+        <div class="step pending" id="step-anonymize">
+          <span class="step-bullet">4</span>
+          <span class="step-name">Stripping metadata & secure UUID encoding</span>
+        </div>
+        <div class="step pending" id="step-package">
+          <span class="step-bullet">5</span>
+          <span class="step-name">Packaging final assets for client-side storage</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-grid hidden" id="results-section">
+      <div class="results-column main-results">
+        <div class="card player-card">
+          <h2>Isolated Audio Tracks</h2>
+          <p class="section-desc">Neural stem separation results. Ready for preview and export.</p>
+          
+          <div class="track-row">
+            <div class="track-info">
+              <h3>Vocals</h3>
+              <span class="track-badge vocal-badge">vocal</span>
+            </div>
+            <audio id="vocal-player" controls class="custom-audio"></audio>
+            <a id="vocal-download" href="#" download class="btn btn-secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export Vocals
+            </a>
+          </div>
+
+          <div class="track-row">
+            <div class="track-info">
+              <h3>Accompaniment</h3>
+              <span class="track-badge accompaniment-badge">no-vocal</span>
+            </div>
+            <audio id="accompaniment-player" controls class="custom-audio"></audio>
+            <a id="accompaniment-download" href="#" download class="btn btn-secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export No-Vocals
+            </a>
+          </div>
+        </div>
+
+        <div class="card score-card">
+          <div class="score-header">
+            <div>
+              <h2>MIDI Score Transcription</h2>
+              <p class="section-desc">Identified piano roll / lead MIDI sheet track.</p>
+            </div>
+            <a id="score-download" href="#" download class="btn btn-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download MIDI (.mid)
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-column chords-column">
+        <div class="card chords-card">
+          <div class="chords-card-header-wrapper">
+            <div class="tabs-selector">
+              <button class="tab-btn active" id="tab-lyrics-btn">Interactive Lyrics</button>
+              <button class="tab-btn" id="tab-chords-btn">Chords Timeline</button>
+            </div>
+            <button class="btn btn-text" id="scroll-sync-toggle">
+              <span class="indicator-active">●</span> Auto-Scroll
+            </button>
+          </div>
+          <p class="section-desc" id="chords-section-desc">Lyrics synced with vocals. Chords are aligned directly above the words.</p>
+          <div class="lyrics-container" id="lyrics-container">
+            <div class="lyrics-skeleton" id="lyrics-skeleton">
+              <div class="skeleton-line-title">Processing and transcribing lyrics...</div>
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line"></div>
+            </div>
+          </div>
+          <div class="chords-timeline hidden" id="chords-timeline">
+            <!-- Dynamic chords list here -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>LUVACORD Core Platform • Sandbox Client v1.0.0</p>
+    <button class="btn btn-text" id="reset-button">Process Another Track</button>
+  </footer>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
